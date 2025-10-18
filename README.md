@@ -1,5 +1,7 @@
 # Flask-SemanticUI (Building)
 
+# Testing file change
+
 [![Build status](https://github.com/juniors90/Flask-SemanticUI/actions/workflows/testing-package.yml/badge.svg)](https://github.com/juniors90/Flask-SemanticUI/actions)
 [![codecov](https://codecov.io/gh/juniors90/Flask-SemanticUI/branch/main/graph/badge.svg?token=V03GVOHP77)](https://codecov.io/gh/juniors90/Flask-SemanticUI)
 ![docstr-cov](https://img.shields.io/endpoint?url=https://jsonbin.org/juniors90/Flask-SemanticUI/badges/docstr-cov)
