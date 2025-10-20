@@ -20,7 +20,9 @@ Python 3.8+
 
 - [Flask(>=2.0.2)](https://flask.palletsprojects.com/en/2.0.x/) for build the backend.
 
-## intallation
+## installation
+
+# TODO: modify the installation instructions
 
 You can install via pip:
 
