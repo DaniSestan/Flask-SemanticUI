@@ -1,3 +1,4 @@
+# TODO: modify this file to have the minimum information necessary for this kind of project; new standard is the pyproject.toml file for python projects
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -29,18 +30,20 @@ from setuptools import setup  # noqa
 PATH = pathlib.Path(os.path.abspath(os.path.dirname(__file__)))
 
 
-REQUIREMENTS = ["Flask>=3.1.2"]
+# REQUIREMENTS = ["Flask>=3.1.2"]
+# flask==3.1.2
+# # [...]
+# cython<3.0.0
+# # [...]
+# wheel==0.46.1
+# # [...]
+# flask-wtf==1.2.2
 
 with open(PATH / "flask_semanticui" / "__init__.py") as fp:
     for line in fp.readlines():
         if line.startswith("__version__ = "):
             VERSION = line.split("=", 1)[-1].replace('"', "").strip()
             break
-
-
-with open("README.md") as fp:
-    LONG_DESCRIPTION = fp.read()
-
 
 # =============================================================================
 # FUNCTIONS
@@ -50,16 +53,16 @@ setup(
     name="Flask-SemanticUI",
     version=VERSION,
     description="Flask extension to allow easy embedding of Semantic-UI CSS Framework.",  # noqa: E501
-    long_description=LONG_DESCRIPTION,
+    LONG_DESCRIPTION = pathlib.Path(__file__).with_name("README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     author="Ferreira Juan David",
     author_email="juandavid9a0@gmail.com",
     url="https://github.com/juniors90/Flask-SemanticUI",
-    packages=["flask_semanticui"],
+    # packages=["flask_semanticui"],
     include_package_data=True,
     platforms="any",
     license="The MIT License",
-    install_requires=REQUIREMENTS,
+    # install_requires=REQUIREMENTS,
     keywords=["Semantic-UI", "Flask", "Framework CSS"],
     classifiers=[
         "Development Status :: 4 - Beta",
