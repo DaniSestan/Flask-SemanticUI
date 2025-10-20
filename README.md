@@ -39,7 +39,9 @@ For development, clone the [official github repository](https://github.com/junio
 ```
 
 ## Quick start
+From the cmd line, run `python3 -m flask --app sample_app.semantic.app run --port 5000 --debug`
 
+From the IDE, start the app from `app.run(port=5000, debug=True)`:
 ```python
     from flask import Flask, render_template_string
     from flask_semantic import SemanticUI
