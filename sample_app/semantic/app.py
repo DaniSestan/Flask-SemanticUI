@@ -5,17 +5,14 @@ import sys
 
 from flask import (
     Flask,
-    Markup,
     flash,
     render_template,
     render_template_string,
     request,
 )
-
+from markupsafe import Markup
 from flask_sqlalchemy import SQLAlchemy
-
 from flask_wtf import CSRFProtect, FlaskForm
-
 from wtforms import (
     BooleanField,
     FieldList,
@@ -23,13 +20,13 @@ from wtforms import (
     IntegerField,
     PasswordField,
     SelectField,
-    StringField,
     SubmitField,
-    TextField,
+    StringField,
     ValidationError,
 )
 from wtforms.fields import FileField, HiddenField, RadioField
 from wtforms.validators import DataRequired, Length
+from flask_semanticui import SemanticUI  # noqa
 
 
 # this path is pointing to project/docs/source
@@ -38,19 +35,14 @@ FLASK_SEMANTIC_PATH = CURRENT_PATH.parent.parent
 
 sys.path.insert(0, str(FLASK_SEMANTIC_PATH))
 
-from flask_semanticui import SemanticUI  # noqa
-
 app = Flask(__name__)
 # app.secret_key = 'dev'
 app.config["SECRET_KEY"] = "secret key"
-
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
-
 # set default button sytle and size, will be overwritten by macro parameters
 app.config["SEMANTIC_BUTTON_STYLE"] = "primary"
 app.config["SEMANTIC_BUTTON_SIZE"] = ""
-
 # set default icon title of table actions
 app.config["SEMANTIC_TABLE_VIEW_TITLE"] = "Read"
 app.config["SEMANTIC_TABLE_EDIT_TITLE"] = "Update"
@@ -66,12 +58,12 @@ csrf = CSRFProtect(app)
 class TelephoneForm(FlaskForm):
     country_code = IntegerField("Country Code", validators=[DataRequired()])
     area_code = IntegerField("Area Code/Exchange", validators=[DataRequired()])
-    number = TextField("Number")
+    number = StringField("Number")
 
 
 class ExampleForm(FlaskForm):
-    field1 = TextField("First Field", description="This is field one.")
-    field2 = TextField(
+    field1 = StringField("First Field", description="This is field one.")
+    field2 = StringField(
         "Second Field",
         description="This is field two.",
         validators=[DataRequired()],
@@ -137,15 +129,15 @@ class ButtonForm(FlaskForm):
 
 class IMForm(FlaskForm):
     protocol = SelectField(choices=[("aim", "AIM"), ("msn", "MSN")])
-    username = TextField()
+    username = StringField()
 
 
 class ContactForm(FlaskForm):
-    first_name = TextField()
-    last_name = TextField()
+    first_name = StringField()
+    last_name = StringField()
     mobile_phone = FormField(TelephoneForm)
     office_phone = FormField(TelephoneForm)
-    emails = FieldList(TextField("Email"), min_entries=3)
+    emails = FieldList(StringField("Email"), min_entries=3)
     im_accounts = FieldList(FormField(IMForm), min_entries=2)
 
 
@@ -181,7 +173,7 @@ class Message(db.Model):
     create_time = db.Column(db.Integer, nullable=False, unique=True)
 
 
-@app.before_first_request
+@app.before_request
 def before_first_request_func():
     db.drop_all()
     db.create_all()

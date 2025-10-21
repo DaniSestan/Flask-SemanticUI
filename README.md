@@ -20,7 +20,9 @@ Python 3.8+
 
 - [Flask(>=2.0.2)](https://flask.palletsprojects.com/en/2.0.x/) for build the backend.
 
-## intallation
+## installation
+
+# TODO: modify the installation instructions
 
 You can install via pip:
 
@@ -39,7 +41,9 @@ For development, clone the [official github repository](https://github.com/junio
 ```
 
 ## Quick start
+From the cmd line, run `python3 -m flask --app sample_app.semantic.app run --port 5000 --debug`
 
+From the IDE, start the app from `app.run(port=5000, debug=True)`:
 ```python
     from flask import Flask, render_template_string
     from flask_semantic import SemanticUI
