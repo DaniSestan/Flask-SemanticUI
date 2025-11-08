@@ -3,24 +3,35 @@ requires = ["setuptools>=75.3.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
+# FLASKR
+#name = "flaskr"
+#version = "1.0.0"
+#description = "The basic blog app built in the Flask tutorial."
+#readme = "README.md"
+#license = {file = "LICENSE"}
+#maintainers = [{name = "Pallets", email = "contact@palletsprojects.com"}]
+#classifiers = ["Private :: Do Not Upload"]
+#dependencies = [
+#    "flask"
+#]
+# FLASK-SEMANTICUI
 name = "Flask-SemanticUI"
 requires-python = ">= 3.12"
 version = "1.2.0"
-
-#dependencies = [
-#    "cython <= 3.0.0",
-#    "flask == 3.1.2",
-#    "flask-wtf == 1.2.2",
-#    "wheel == 0.46.1",
-#    "flask_sqlalchemy == 3.1.1"
-#]
-
 dependencies = [
     "cython",
     "flask",
     "flask-wtf",
     "wheel",
-    "flask_sqlalchemy"
+    "flask_sqlalchemy",
+    "python-dotenv",
+    "dnspython",
+    "scapy",
+    "icmplib",
+    "requests",
+    "httpx",
+    "httpx[http2]",
+    "isort"
 ]
 
 [tool.setuptools.packages.find]

@@ -10,6 +10,7 @@ from flask import (
     render_template_string,
     request,
 )
+from dotenv import load_dotenv
 from markupsafe import Markup
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import CSRFProtect, FlaskForm
@@ -28,26 +29,47 @@ from wtforms.fields import FileField, HiddenField, RadioField
 from wtforms.validators import DataRequired, Length
 from flask_semanticui import SemanticUI  # noqa
 
-
 # this path is pointing to project/docs/source
 CURRENT_PATH = pathlib.Path(os.path.abspath(os.path.dirname(__file__)))
 FLASK_SEMANTIC_PATH = CURRENT_PATH.parent.parent
 
 sys.path.insert(0, str(FLASK_SEMANTIC_PATH))
+load_dotenv()  # <-- loads .env into os.environ
 
 app = Flask(__name__)
-# app.secret_key = 'dev'
-app.config["SECRET_KEY"] = "secret key"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
-# set default button sytle and size, will be overwritten by macro parameters
-app.config["SEMANTIC_BUTTON_STYLE"] = "primary"
-app.config["SEMANTIC_BUTTON_SIZE"] = ""
+
+# Secret Key
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev")
+
+# SQLAlchemy config
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = os.environ.get(
+    "SQLALCHEMY_TRACK_MODIFICATIONS", "False"
+).lower() in ("true", "1", "yes")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
+    "SQLALCHEMY_DATABASE_URI", "sqlite:///default.db"
+)
+
+# set default button style and size, will be overwritten by macro parameters
+app.config["SEMANTIC_BUTTON_STYLE"] = os.environ.get(
+    "SEMANTIC_BUTTON_STYLE", "primary"
+)
+app.config["SEMANTIC_BUTTON_SIZE"] = os.environ.get(
+    "SEMANTIC_BUTTON_SIZE", "medium"
+)
+
 # set default icon title of table actions
-app.config["SEMANTIC_TABLE_VIEW_TITLE"] = "Read"
-app.config["SEMANTIC_TABLE_EDIT_TITLE"] = "Update"
-app.config["SEMANTIC_TABLE_DELETE_TITLE"] = "Remove"
-app.config["SEMANTIC_TABLE_NEW_TITLE"] = "Create"
+app.config["SEMANTIC_TABLE_VIEW_TITLE"] = os.environ.get(
+    "SEMANTIC_TABLE_VIEW_TITLE", "View"
+)
+app.config["SEMANTIC_TABLE_EDIT_TITLE"] = os.environ.get(
+    "SEMANTIC_TABLE_EDIT_TITLE", "Edit"
+)
+app.config["SEMANTIC_TABLE_DELETE_TITLE"] = os.environ.get(
+    "SEMANTIC_TABLE_DELETE_TITLE", "Remove"
+)
+app.config["SEMANTIC_TABLE_NEW_TITLE"] = os.environ.get(
+    "SEMANTIC_TABLE_NEW_TITLE", "New"
+)
 
 semantic = SemanticUI(app)
 db = SQLAlchemy(app)
@@ -240,7 +262,7 @@ def test_nav():
 @app.route("/pagination", methods=["GET", "POST"])
 def test_pagination():
     page = request.args.get("page", 1, type=int)
-    pagination = Message.query.paginate(page, per_page=10)
+    pagination = Message.query.paginate(page=page, per_page=10)
     messages = pagination.items
     return render_template(
         "pagination.html", pagination=pagination, messages=messages
@@ -273,7 +295,7 @@ def test_flash():
             + "</div>"
             + '<p>A simple success alert with <a href="#" class="ui item">'
             + " an example link</a>. Give it a click if you like.</p>"
-            "</div>"
+              "</div>"
         ),
         "success",
     )
@@ -283,7 +305,7 @@ def test_flash():
 @app.route("/tables")
 def test_table():
     page = request.args.get("page", 1, type=int)
-    pagination = Message.query.paginate(page, per_page=10)
+    pagination = Message.query.paginate(page=page, per_page=10)
     messages = pagination.items
     titles = [
         ("id", "#"),
@@ -302,14 +324,14 @@ def test_table():
 def view_message(message_id):
     message = Message.query.get(message_id)
     not_exist_msg = (
-        f"Could not view message {message_id}"
-        + " as it does not exist. Return to "
-        + '<a href="/tables">table</a>.'
+            f"Could not view message {message_id}"
+            + " as it does not exist. Return to "
+            + '<a href="/tables">table</a>.'
     )
     exist_msg = (
-        f"Viewing {message_id}"
-        + ' with text "{message.text}".'
-        + ' Return to <a href="/tables">table</a>.'
+            f"Viewing {message_id}"
+            + ' with text "{message.text}".'
+            + ' Return to <a href="/tables">table</a>.'
     )
     if message:
         return exist_msg
@@ -320,15 +342,15 @@ def view_message(message_id):
 def edit_message(message_id):
     message = Message.query.get(message_id)
     not_exist_msg = (
-        f"Message {message_id} did not exist and could therefore"
-        + ' not be edited. Return to <a href="/tables">table</a>.'
+            f"Message {message_id} did not exist and could therefore"
+            + ' not be edited. Return to <a href="/tables">table</a>.'
     )
     if message:
         message.draft = not message.draft
         db.session.commit()
         return (
-            f"Message {message_id} has been editted by toggling draft status."
-            + ' Return to <a href="/tables">table</a>.'
+                f"Message {message_id} has been editted by toggling draft status."
+                + ' Return to <a href="/tables">table</a>.'
         )
     return not_exist_msg
 
@@ -340,20 +362,20 @@ def delete_message(message_id):
         db.session.delete(message)
         db.session.commit()
         return (
-            f"Message {message_id} has been deleted. Return to"
-            + ' <a href="/tables">table</a>.'
+                f"Message {message_id} has been deleted. Return to"
+                + ' <a href="/tables">table</a>.'
         )
     return (
-        f"Message {message_id} did not exist and could therefore not be"
-        + ' deleted. Return to <a href="/tables">table</a>.'
+            f"Message {message_id} did not exist and could therefore not be"
+            + ' deleted. Return to <a href="/tables">table</a>.'
     )
 
 
 @app.route("/tables/<int:message_id>/like")
 def like_message(message_id):
     return (
-        f"Liked the message {message_id}. Return to "
-        + '<a href="/tables">table</a>.'
+            f"Liked the message {message_id}. Return to "
+            + '<a href="/tables">table</a>.'
     )
 
 
